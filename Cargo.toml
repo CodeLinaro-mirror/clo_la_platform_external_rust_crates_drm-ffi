@@ -13,14 +13,14 @@
 edition = "2021"
 rust-version = "1.65"
 name = "drm-ffi"
-version = "0.7.1"
+version = "0.8.0"
 authors = ["Tyler Slabinski <tslabinski@slabity.net>"]
 description = "Safe, low-level bindings to the Direct Rendering Manager API"
 license = "MIT"
 repository = "https://github.com/Smithay/drm-rs"
 
 [dependencies.drm-sys]
-version = "0.6.1"
+version = "0.7.0"
 
 [dependencies.rustix]
 version = "0.38.22"
