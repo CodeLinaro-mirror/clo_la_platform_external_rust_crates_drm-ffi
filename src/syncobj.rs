@@ -110,6 +110,7 @@ pub fn wait(
         },
         first_signaled: 0,
         pad: 0,
+        deadline_nsec: 0,
     };
 
     unsafe {
@@ -181,6 +182,7 @@ pub fn timeline_wait(
         },
         first_signaled: 0,
         pad: 0,
+        deadline_nsec: 0,
     };
 
     unsafe {
@@ -258,6 +260,34 @@ pub fn timeline_signal(
 
     unsafe {
         ioctl::syncobj::timeline_signal(fd, &mut args)?;
+    }
+
+    Ok(args)
+}
+
+/// Register an eventfd to be signalled by a syncobj.
+pub fn eventfd(
+    fd: BorrowedFd<'_>,
+    handle: u32,
+    point: u64,
+    eventfd: BorrowedFd<'_>,
+    wait_available: bool,
+) -> io::Result<drm_syncobj_eventfd> {
+    let flags = if wait_available {
+        DRM_SYNCOBJ_WAIT_FLAGS_WAIT_AVAILABLE
+    } else {
+        0
+    };
+    let mut args = drm_syncobj_eventfd {
+        handle,
+        point,
+        flags,
+        fd: eventfd.as_raw_fd(),
+        pad: 0,
+    };
+
+    unsafe {
+        ioctl::syncobj::eventfd(fd, &mut args)?;
     }
 
     Ok(args)
